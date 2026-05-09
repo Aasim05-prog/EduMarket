@@ -25,6 +25,7 @@ app.use(express.urlencoded({ extended: true }));
 const allowedOrigins = [
   'http://localhost:5173',
   'http://localhost:3000',
+  'https://sohm-proj-dctb.vercel.app',
   process.env.CORS_ORIGIN,
 ].filter(Boolean);
 

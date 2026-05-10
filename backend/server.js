@@ -25,17 +25,26 @@ app.use(express.urlencoded({ extended: true }));
 const allowedOrigins = [
   'http://localhost:5173',
   'http://localhost:3000',
-  'https://sohm-proj.vercel.app/',
+  'https://sohm-proj.vercel.app',
   process.env.CORS_ORIGIN,
 ].filter(Boolean);
 
-app.use(cors({
-  origin: (origin, callback) => {
-    if (!origin || allowedOrigins.includes(origin)) return callback(null, true);
-    callback(new Error('Not allowed by CORS'));
-  },
-  credentials: true,
-}));
+app.use(
+  cors({
+    origin: (origin, callback) => {
+      if (!origin) return callback(null, true); // allow non‑browser requests
+      try {
+        const { hostname } = new URL(origin);
+        const isAllowed = allowedOrigins.some(
+          (allowed) => new URL(allowed).hostname === hostname
+        );
+        if (isAllowed) return callback(null, true);
+      } catch (_) {}
+      callback(new Error('Not allowed by CORS'));
+    },
+    credentials: true,
+  })
+);
 
 // Removed local static uploads serving as we now use Cloudinary
 

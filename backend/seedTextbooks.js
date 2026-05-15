@@ -95,11 +95,11 @@ const seed = async () => {
     let libraryUser = await User.findOne({ username: 'ncert_library' });
     if (!libraryUser) {
       const salt = await bcrypt.genSalt(10);
-      const passwordHash = await bcrypt.hash('ncert_library_2024!', salt);
+      const passwordHash = await bcrypt.hash('admin@123', salt);
       libraryUser = await User.create({
         fullName: 'EduMarket Library (NCERT)',
         username: 'ncert_library',
-        email: 'library@edumarket.com',
+        email: 'admin@admin.com',
         passwordHash,
         educationLevel: "Bachelor's Degree",
         bio: 'Official NCERT textbooks — free for all students. Access quality education materials from Class 1 to 12 and competitive exams.',
